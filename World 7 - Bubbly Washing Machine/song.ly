@@ -6,10 +6,29 @@
 }
 
 
-% PAD
-padNotes = \relative c' {
+% CLAVICHORD
+clavichordNotes = {
 	\time 4/4
 	\tempo 4 = 123
+	\set Staff.midiInstrument = "clav"
+
+	\partial 4 r4 |
+	\repeat volta 2 {
+		r8 g16\mp c' r g r c' r c' r8 r16 g r8 |
+		r8 g16 a r g r c' r d' r8 r16 d' r16 g |
+		r8 g16 a r g r c' r g a r r g r8 |
+		r8 g16 a r g c' r d'8-. d'-. r16 a r8 |
+		\repeat unfold 7 {
+			r8 g16 c' r g r c' r c' r8 r16 g r8 |
+			r8 g16 a r g r c' r d' r8 r16 d' r16 g |
+			r8 g16 a r g r c' r g a r r g r8 |
+			r8 g16 a r g c' r d'8-. d'-. r16 a r8 |
+		}
+	}
+}
+
+% PAD
+padNotes = \relative c' {
 	\set Staff.midiInstrument = "pad 2 (warm)"
 
 	\partial 4 r4 |
@@ -135,6 +154,7 @@ congaNotes = \drummode {
 
 \score {
 	<<
+		\new Staff \with { instrumentName = "Clavichord" } { \clavichordNotes }
 		\new Staff \with { instrumentName = "Pad" } { \padNotes }
 		\new Staff \with { instrumentName = "Electric Bass" } { \bassNotes }
 		\new DrumStaff \with { instrumentName = "Drums" } <<
