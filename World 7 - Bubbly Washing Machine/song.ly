@@ -39,6 +39,30 @@ synthLeadNotesA = {
 }
 % END SYNTH LEAD 1
 
+% SYNTH LEAD 2
+synthLeadNotesB = {
+	\set Staff.midiInstrument = "lead 2 (sawtooth)"
+
+	\partial 4 r4 |
+	\repeat volta 2 {
+		\repeat unfold 8 {
+			r1 |
+		}
+		a'16\f ~ (b'8. ~ b'2) c''4 |
+		a'2. b'4 |
+		g'2. a'4 |
+		e'4. d'8 e' g' a' c'' |
+		b'2. c''4 |
+		a'2. b'4 |
+		g'1 ~ |
+		g'1 |
+		\repeat unfold 16 {
+			r1 |
+		}
+	}
+}
+% END SYNTH LEAD 2
+
 % SAW CHORD
 sawChordNotes = {
 	\set Staff.midiInstrument = "lead 2 (sawtooth)"
@@ -204,6 +228,7 @@ congaNotes = \drummode {
 \score {
 	<<
 		\new Staff \with { instrumentName = "Synth Lead 1" } { \synthLeadNotesA }
+		\new Staff \with { instrumentName = "Synth Lead 2" } { \synthLeadNotesB }
 		\new Staff \with { instrumentName = "Saw Chord" } { \sawChordNotes }
 		\new Staff \with { instrumentName = "Clavichord" } { \clavichordNotes }
 		\new Staff \with { instrumentName = "Pad" } { \padNotes }
