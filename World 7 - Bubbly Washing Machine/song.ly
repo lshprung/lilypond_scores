@@ -5,10 +5,42 @@
   composer = "Ryuji Iuchi"
 }
 
-% SAW CHORD
-sawChordNotes = {
+% SYNTH LEAD 1
+synthLeadNotesA = {
 	\time 4/4
 	\tempo 4 = 123
+	\set Staff.midiInstrument = "lead 1 (square)"
+
+	\partial 4 r4 |
+	\repeat volta 2 {
+		<a' a''>1\f |
+		<g' g''>2 <c'' c'''>4 <d'' d'''> |
+		<a' a''>2. <b' b''>4 |
+		<g' g''>1 |
+		<a' a''>1 |
+		<g' g''>2 <c'' c'''>4 <d'' d'''> |
+		<g'' g'''>2. <f'' f'''>4|
+		<e'' e'''>1 |
+		\repeat unfold 8 {
+			r1 |
+		}
+		<a' a''>1 |
+		<g' g''>2 <c'' c'''>4 <d'' d'''> |
+		<a' a''>2. <b' b''>4 |
+		<g' g''>1 |
+		<a' a''>1 |
+		<g' g''>2 <c'' c'''>4 <d'' d'''> |
+		<g'' g'''>2. <f'' f'''>4|
+		<e'' e'''>1 |
+		\repeat unfold 8 {
+			r1 |
+		}
+	}
+}
+% END SYNTH LEAD 1
+
+% SAW CHORD
+sawChordNotes = {
 	\set Staff.midiInstrument = "lead 2 (sawtooth)"
 
 	\partial 4 r4 |
@@ -21,6 +53,7 @@ sawChordNotes = {
 		}
 	}
 }
+% END SAW CHORD
 
 
 % CLAVICHORD
@@ -170,6 +203,7 @@ congaNotes = \drummode {
 
 \score {
 	<<
+		\new Staff \with { instrumentName = "Synth Lead 1" } { \synthLeadNotesA }
 		\new Staff \with { instrumentName = "Saw Chord" } { \sawChordNotes }
 		\new Staff \with { instrumentName = "Clavichord" } { \clavichordNotes }
 		\new Staff \with { instrumentName = "Pad" } { \padNotes }
