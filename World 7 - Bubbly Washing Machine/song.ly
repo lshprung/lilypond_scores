@@ -63,6 +63,27 @@ synthLeadNotesB = {
 }
 % END SYNTH LEAD 2
 
+% SHAMISEN
+shamisenNotes = {
+	\set Staff.midiInstrument = "shamisen"
+
+	\partial 4 r4 |
+	\repeat volta 2 {
+		\repeat unfold 24 {
+			r1 |
+		}
+		r8 g''\f \repeat unfold 6 { g'' } |
+		g'' \tuplet 3/2 {f''16 g'' f''} e''8 f'' e'' c'' d'' g' |
+		r8 g'' \repeat unfold 6 { g'' } |
+		g'' \tuplet 3/2 {f''16 g'' f''} e''8 f'' g'' c''' d''' c''' |
+		r8 g'' \repeat unfold 6 { g'' } |
+		g'' \tuplet 3/2 {f''16 g'' f''} e''8 f'' e'' c'' d'' g' |
+		c'' d'' e'' c'' d'' g'' b'' a'' |
+		g'' c''' d''' c''' \repeat unfold 2 { \tuplet 6/4 { \repeat unfold 3 { e'''16 c'''16 } } } |
+	}
+}
+% END SHAMISEN
+
 % SAW CHORD
 sawChordNotes = {
 	\set Staff.midiInstrument = "lead 2 (sawtooth)"
@@ -229,6 +250,7 @@ congaNotes = \drummode {
 	<<
 		\new Staff \with { instrumentName = "Synth Lead 1" } { \synthLeadNotesA }
 		\new Staff \with { instrumentName = "Synth Lead 2" } { \synthLeadNotesB }
+		\new Staff \with { instrumentName = "Shamisen" } { \shamisenNotes }
 		\new Staff \with { instrumentName = "Saw Chord" } { \sawChordNotes }
 		\new Staff \with { instrumentName = "Clavichord" } { \clavichordNotes }
 		\new Staff \with { instrumentName = "Pad" } { \padNotes }
