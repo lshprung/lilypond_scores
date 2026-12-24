@@ -100,6 +100,19 @@ sawChordNotes = {
 }
 % END SAW CHORD
 
+% SYNTH LEAD 3
+synthLeadNotesC = {
+	\set Staff.midiInstrument = "lead 3 (calliope)"
+
+	\partial 4 r4 |
+	\repeat volta 2 {
+		r8 r16 e''\mp r f'' r8 e''16 f'' e'' c'' e'' f'' e'' c'' |
+		\repeat unfold 31 {
+			r8 r16 e'' r f'' r8 e''16 f'' e'' c'' e'' f'' e'' c'' |
+		}
+	}
+}
+% END SYNTH LEAD 3
 
 % CLAVICHORD
 clavichordNotes = {
@@ -252,6 +265,7 @@ congaNotes = \drummode {
 		\new Staff \with { instrumentName = "Synth Lead 2" } { \synthLeadNotesB }
 		\new Staff \with { instrumentName = "Shamisen" } { \shamisenNotes }
 		\new Staff \with { instrumentName = "Saw Chord" } { \sawChordNotes }
+		\new Staff \with { instrumentName = "Synth Lead 3" } { \synthLeadNotesC }
 		\new Staff \with { instrumentName = "Clavichord" } { \clavichordNotes }
 		\new Staff \with { instrumentName = "Pad" } { \padNotes }
 		\new Staff \with { instrumentName = "Electric Bass" } { \bassNotes }
