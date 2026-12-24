@@ -48,7 +48,7 @@ synthLeadNotesB = {
 		\repeat unfold 8 {
 			r1 |
 		}
-		a'16\f ~ (b'8. ~ b'2) c''4 |
+		a'16\f (b'8. ~ b'2) c''4 |
 		a'2. b'4 |
 		g'2. a'4 |
 		e'4. d'8 e' g' a' c'' |
