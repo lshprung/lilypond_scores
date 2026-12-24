@@ -5,11 +5,26 @@
   composer = "Ryuji Iuchi"
 }
 
+% SAW CHORD
+sawChordNotes = {
+	\time 4/4
+	\tempo 4 = 123
+	\set Staff.midiInstrument = "lead 2 (sawtooth)"
+
+	\partial 4 r4 |
+	\repeat volta 2 {
+		<b d' e' g'>8.\mf q16 r4 r8 q ~ q16 q r8 |
+		<a c' e' g'>8. q16 r4 r8 q ~ q16 q r8 |
+		\repeat unfold 15 {
+			<b d' e' g'>8. q16 r4 r8 q ~ q16 q r8 |
+			<a c' e' g'>8. q16 r4 r8 q ~ q16 q r8 |
+		}
+	}
+}
+
 
 % CLAVICHORD
 clavichordNotes = {
-	\time 4/4
-	\tempo 4 = 123
 	\set Staff.midiInstrument = "clav"
 
 	\partial 4 r4 |
@@ -26,6 +41,7 @@ clavichordNotes = {
 		}
 	}
 }
+% END CLAVICHORD
 
 % PAD
 padNotes = \relative c' {
@@ -154,6 +170,7 @@ congaNotes = \drummode {
 
 \score {
 	<<
+		\new Staff \with { instrumentName = "Saw Chord" } { \sawChordNotes }
 		\new Staff \with { instrumentName = "Clavichord" } { \clavichordNotes }
 		\new Staff \with { instrumentName = "Pad" } { \padNotes }
 		\new Staff \with { instrumentName = "Electric Bass" } { \bassNotes }
