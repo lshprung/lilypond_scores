@@ -141,9 +141,10 @@ padNotes = \relative c' {
 	\partial 4 r4 |
 	\repeat volta 2 {
 		<c g'>1\mp ~ |
-		\repeat unfold 31 {
+		\repeat unfold 30 {
 			<c g'>1 ~ |
 		}
+		<c g'>1 |
 	}
 }
 
@@ -259,7 +260,7 @@ congaNotes = \drummode {
 	}
 }
 
-\score {
+allMusic = 
 	<<
 		\new Staff \with { instrumentName = "Synth Lead 1" } { \synthLeadNotesA }
 		\new Staff \with { instrumentName = "Synth Lead 2" } { \synthLeadNotesB }
@@ -280,6 +281,13 @@ congaNotes = \drummode {
 			\override BarLine.bar-extent = #'(-1 . 1)
 		} \congaNotes
 	>>
+
+\score {
+	\allMusic
 	\layout { }
+}
+
+\score {
+	\unfoldRepeats \allMusic
 	\midi { }
 }
