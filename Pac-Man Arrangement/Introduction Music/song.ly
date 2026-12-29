@@ -4,10 +4,25 @@
   title = "Introduction Music"
 }
 
+% SYNTH LEAD
+synthLeadNotes = {
+	\time 4/4
+	\tempo 4 = 208
+	\key f \major
+	\set Staff.midiInstrument = "lead 1 (square)"
+
+	\repeat volta 3 {
+		<c' dis' f' a'>4 ~ q16 q8 r q4. q16 ~ |
+		q4 q <ais d' f' gis'>4 ~ q16 q8 r16 |
+		r16 q4. q4 ~ q16 q4 |
+		<c' dis' f' a'>4 ~ q16 q8 r q4. q16 ~ |
+		q4 q <c' e' g' ais'> ~ q16 q8 r16 |
+		r16 <c' dis' f' a'>4. q4 ~ q16 q4 |
+	}
+}
+
 % BASS
 bassNotes = {
-	\time 4/4
-	\tempo 4 = 230
 	\clef bass
 	\key f \major
 	\set Staff.midiInstrument = "electric bass (finger)"
@@ -24,12 +39,15 @@ bassNotes = {
 
 allMusic = 
 	<<
+		\new Staff \with { instrumentName = "Synth Lead" } { \synthLeadNotes }
 		\new Staff \with { instrumentName = "Electric Bass" } { \bassNotes }
 	>>
 
 \score {
 	\allMusic
-	\layout { }
+	\layout {
+		Timing.tempoCountPrecision = #1
+	}
 }
 
 \score {
